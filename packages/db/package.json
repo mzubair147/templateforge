@@ -1,0 +1,33 @@
+{
+  "name": "@repo/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./schema": {
+      "import": "./dist/schema.js",
+      "types": "./dist/schema.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "migrate:generate": "drizzle-kit generate:pg",
+    "migrate:deploy": "node --loader ts-node/esm scripts/migrate.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.29.1",
+    "@supabase/supabase-js": "^2.38.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.20.14",
+    "@types/node": "^20.10.6",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  }
+}
